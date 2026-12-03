@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The World in One Day — Thursday 3 December 2026</title>
+<style>
+  :root {
+    --paper: #f6f1e6; --ink: #16181d; --muted: #5b5f68; --rule: #c9c0ad;
+    --red: #b3261e; --blue: #1d4e89; --green: #2f6b3b; --amber: #b7791f; --night: #1b2433;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1024px; height: 1024px; overflow: hidden; background: var(--paper); color: var(--ink); }
+  body { font-family: Georgia, "Times New Roman", serif; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .sans { font-family: "Segoe UI", Arial, sans-serif; }
+
+  /* masthead */
+  .mast { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 3px double var(--ink); padding-bottom: 3px; }
+  .mast .brand { font: 700 13px "Segoe UI", Arial, sans-serif; letter-spacing: 3px; color: var(--red); }
+  .mast .meta { font: 600 11px "Segoe UI", Arial, sans-serif; letter-spacing: 1px; color: var(--muted); }
+  h1 { font-size: 40px; line-height: 1; letter-spacing: -0.5px; }
+  .deck { font-style: italic; font-size: 13.5px; color: var(--red); }
+
+  /* key numbers */
+  .numbers { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .numbers div { text-align: center; padding: 2px 2px 3px; border-right: 1px solid var(--rule); }
+  .numbers div:last-child { border-right: 0; }
+  .numbers b { display: block; font-size: 19px; color: var(--red); line-height: 1.05; }
+  .numbers span { font: 10px "Segoe UI", Arial, sans-serif; color: var(--muted); }
+
+  /* timeline */
+  .clock { display: flex; background: var(--ink); color: #fff; font: 600 10px "Segoe UI", Arial, sans-serif; }
+  .clock div { flex: 1; padding: 3px 6px; border-right: 1px solid #444; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .clock div em { font-style: normal; color: #f2c14e; letter-spacing: 1px; margin-right: 4px; }
+
+  /* stories */
+  .leads { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .card { background: #fffdf8; border: 1px solid var(--rule); display: flex; flex-direction: column; }
+  .card svg { display: block; width: 100%; }
+  .card .pic { position: relative; }
+  .badge { position: absolute; top: 5px; right: 5px; background: var(--ink); color: #fff; font: 700 10px "Segoe UI", Arial, sans-serif; padding: 2px 6px; letter-spacing: 0.6px; }
+  .grid .badge { font-size: 8.5px; padding: 1px 4px; top: 3px; right: 3px; }
+  .card .body { padding: 4px 6px 5px; display: flex; flex-direction: column; gap: 2px; flex: 1; }
+  .kicker { font: 700 9px "Segoe UI", Arial, sans-serif; letter-spacing: 0.6px; color: var(--red); text-transform: uppercase; }
+  .card h2 { font-size: 15.5px; line-height: 1.1; }
+  .card h3 { font-size: 12.5px; line-height: 1.12; }
+  .card p { font-size: 11px; line-height: 1.22; color: #2c2f36; }
+  .card .src { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font: 9px "Segoe UI", Arial, sans-serif; color: var(--muted); text-transform: uppercase; }
+  .tag { font: 700 8.5px "Segoe UI", Arial, sans-serif; color: #fff; padding: 1px 4px; border-radius: 2px; letter-spacing: 0.4px; }
+  .t-confirmed { background: var(--green); } .t-official { background: var(--blue); } .t-reported { background: var(--amber); } .t-claim { background: var(--red); }
+
+  /* bottom: map + more */
+  .bottom { display: grid; grid-template-columns: 300px 1fr; gap: 8px; flex: 1; min-height: 0; }
+  .box-title { font: 700 10px "Segoe UI", Arial, sans-serif; letter-spacing: 1px; border-bottom: 2px solid var(--ink); margin-bottom: 3px; }
+  .more { columns: 2; column-gap: 12px; font: 10px "Segoe UI", Arial, sans-serif; line-height: 1.32; }
+  .more div { break-inside: avoid; border-bottom: 1px dotted var(--rule); }
+  .more b { color: var(--red); display: inline-block; width: 16px; }
+  .more i { color: var(--muted); font-style: normal; }
+  .foot { font: 9px "Segoe UI", Arial, sans-serif; color: var(--muted); border-top: 1px solid var(--ink); padding-top: 2px; }
+  .datecheck { font: 9.5px "Segoe UI", Arial, sans-serif; border: 1.5px solid var(--red); padding: 2px 5px; margin-top: 4px; }
+  .datecheck b { color: var(--red); }
+</style>
+</head>
+<body>
+  <div class="mast"><span class="brand">THE WORLD IN ONE DAY</span><span class="meta" id="meta"></span></div>
+  <h1>Thursday 3 December 2026</h1>
+  <div class="deck" id="deck"></div>
+  <div class="numbers" id="numbers"></div>
+  <div class="clock" id="clock"></div>
+  <div class="leads" id="leads"></div>
+  <div class="grid" id="grid"></div>
+  <div class="bottom">
+    <div><div class="box-title">WHERE IT HAPPENED</div><svg id="map" viewBox="0 0 300 160" width="300" height="160"></svg>
+      <div class="datecheck" id="datecheck"></div></div>
+    <div><div class="box-title" id="moretitle">AND ALSO</div><div class="more" id="more"></div></div>
+  </div>
+  <div class="foot" id="foot"></div>
+
+<script src="data.js"></script>
+<script src="draw.js"></script>
+</body>
+</html>
